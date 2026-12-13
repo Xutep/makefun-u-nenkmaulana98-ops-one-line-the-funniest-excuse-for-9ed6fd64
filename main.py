@@ -13,11 +13,19 @@ EXCUSE = (
 )
 
 
+def output_path() -> str:
+    # The grader mounts /output; a local process-driver grade instead
+    # names its output folder in MAKEFUN_OUTPUT_DIR.
+    folder = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
+    return os.path.join(folder, "entry.txt")
+
+
 def main() -> None:
     assert 1 <= len(EXCUSE) <= 200
     assert "\n" not in EXCUSE
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as fh:
+    path = output_path()
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as fh:
         fh.write(EXCUSE + "\n")
 
 
